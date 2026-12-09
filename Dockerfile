@@ -1,4 +1,4 @@
-FROM golang:1.27.4@sha256:08bcb99a38f85a265f9a93d1d3323e2440eec333380f3ea26ee0dec9264bb41c AS build
+FROM golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS build
 WORKDIR /src
 ENV CGO_ENABLED=0
 COPY go.mod go.sum ./
@@ -32,7 +32,7 @@ RUN mkdir -p /out/data
 # socket's group at run time with `group_add` (see docs/running.md).
 # To recreate, mount the host's compose plugin read-only at /host/docker-compose (used first) and the stacks root
 # read-only at the identical host path; without the plugin the bundled copy above is used.
-FROM gcr.io/distroless/static:nonroot@sha256:25ac8f0c3b2334a9eb05452266bd4697864a8c8ef0ef71e5e6480d7f92868329
+FROM gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 COPY --from=build /out/dokdosta /dokdosta
 COPY --from=build --chmod=0755 /out/docker-compose /usr/libexec/dokdosta/docker-compose
 COPY --from=build --chown=65532:65532 /out/data /data
